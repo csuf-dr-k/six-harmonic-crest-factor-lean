@@ -1,0 +1,17 @@
+{
+  "result": "proved",
+  "first_verified_at": "2026-12-24T08:21:40+00:00",
+  "source_sha256": "7e10581819435fd7fed0829e5f812cbfa3ce5ccdb88ced7b81c3c39c1c5e79c4",
+  "declarations": [
+    {
+      "file": "Research/Claim/Main.lean",
+      "name": "CFM.Six.caseA",
+      "statement": "CFM.Six.caseA : ∃ q,\n  CFM.Six.Contact.InBox q ∧\n    CFM.Six.Contact.TightBox q ∧\n      CFM.Six.Contact.equations q = 0 ∧\n        (∀ (r : CFM.Six.Contact.Vec), CFM.Six.Contact.InBox r ∧ CFM.Six.Contact.equations r = 0 → r = q) ∧\n          CFM.Six.Feasible (q 0) (q 1) (q 2) (q 3) (q 4) (q 5) (q 6) (q 7) (q 8) (q 9) (q 16) ∧\n            CFM.Six.optimalPeak = q 16 / √12 ∧\n              CFM.Six.optimalCrestFactor = 2 * (q 16 / √12) ∧\n                (∃ a b c d e f, CFM.Six.peak a b c d e f = q 16 / √12) ∧\n                  ∀ (a b c d e f : ℝ),\n                    (∃ t ∈ Set.Icc 0 1, |CFM.Six.unitWave a b c d e f t| = CFM.Six.peak a b c d e f) ∧\n                      q 16 / √12 ≤ CFM.Six.peak a b c d e f ∧\n                        (CFM.Six.peak a b c d e f = q 16 / √12 ↔\n                            CFM.Six.Orbit q (Real.cos (b - 2 * a)) (Real.sin (b - 2 * a)) (Real.cos (c - 3 * a))\n                              (Real.sin (c - 3 * a)) (Real.cos (d - 4 * a)) (Real.sin (d - 4 * a))\n                              (Real.cos (e - 5 * a)) (Real.sin (e - 5 * a)) (Real.cos (f - 6 * a))\n                              (Real.sin (f - 6 * a))) ∧\n                          CFM.Six.rms a b c d e f = 1 / 2 ∧\n                            CFM.Six.crestFactor a b c d e f = 2 * CFM.Six.peak a b c d e f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ]
+}

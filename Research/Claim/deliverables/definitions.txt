@@ -1,0 +1,123 @@
+def CFM.Six.unitWave : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun a b c d e f t =>
+  (Real.sin (2 * Real.pi * t + a) + Real.sin (4 * Real.pi * t + b) + Real.sin (6 * Real.pi * t + c) +
+          Real.sin (8 * Real.pi * t + d) +
+        Real.sin (10 * Real.pi * t + e) +
+      Real.sin (12 * Real.pi * t + f)) /
+    √12
+def CFM.Six.HasPeakAtMost : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun a b c d e f s => ∀ t ∈ Set.Icc 0 1, |CFM.Six.unitWave a b c d e f t| ≤ s
+def CFM.Six.peak : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun a b c d e f => sSup ((fun t => |CFM.Six.unitWave a b c d e f t|) '' Set.Icc 0 1)
+def CFM.Six.optimalPeak : ℝ :=
+sInf {v | ∃ a b c d e f, CFM.Six.peak a b c d e f = v}
+def CFM.Six.rms : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun a b c d e f => √(∫ (t : ℝ) in 0..1, CFM.Six.unitWave a b c d e f t ^ 2)
+def CFM.Six.crestFactor : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun a b c d e f => CFM.Six.peak a b c d e f / CFM.Six.rms a b c d e f
+def CFM.Six.optimalCrestFactor : ℝ :=
+sInf {v | ∃ a b c d e f, CFM.Six.crestFactor a b c d e f = v}
+def CFM.Six.PhaseCircles : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun c₂ s₂ c₃ s₃ c₄ s₄ c₅ s₅ c₆ s₆ =>
+  c₂ ^ 2 + s₂ ^ 2 = 1 ∧ c₃ ^ 2 + s₃ ^ 2 = 1 ∧ c₄ ^ 2 + s₄ ^ 2 = 1 ∧ c₅ ^ 2 + s₅ ^ 2 = 1 ∧ c₆ ^ 2 + s₆ ^ 2 = 1
+def CFM.Six.Feasible : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun c₂ s₂ c₃ s₃ c₄ s₄ c₅ s₅ c₆ s₆ m =>
+  CFM.Six.PhaseCircles c₂ s₂ c₃ s₃ c₄ s₄ c₅ s₅ c₆ s₆ ∧
+    0 ≤ m ∧
+      |s₂ - s₃ + s₄ - s₅ + s₆| ≤ m ∧
+        ∀ (z : ℝ),
+          0 ≤ m * CFM.Six.D z ^ 6 - CFM.Six.Q c₂ s₂ c₃ s₃ c₄ s₄ c₅ s₅ c₆ s₆ z ∧
+            0 ≤ m * CFM.Six.D z ^ 6 + CFM.Six.Q c₂ s₂ c₃ s₃ c₄ s₄ c₅ s₅ c₆ s₆ z
+def CFM.Six.harmonic : ℝ → ℝ → ℕ → ℝ × ℝ :=
+fun u v x => Nat.brecOn x (CFM.Six.harmonic._f u v)
+def CFM.Six.D : ℝ → ℝ :=
+fun z => 1 + z ^ 2
+def CFM.Six.U : ℝ → ℝ :=
+fun z => 1 - z ^ 2
+def CFM.Six.V : ℝ → ℝ :=
+fun z => 2 * z
+def CFM.Six.Q : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun c₂ s₂ c₃ s₃ c₄ s₄ c₅ s₅ c₆ s₆ z =>
+  CFM.Six.waveNumerator (CFM.Six.D z) (CFM.Six.U z) (CFM.Six.V z) c₂ s₂ c₃ s₃ c₄ s₄ c₅ s₅ c₆ s₆
+def CFM.Six.Qr : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun c₂ s₂ c₃ s₃ c₄ s₄ c₅ s₅ c₆ s₆ w =>
+  CFM.Six.waveNumerator (CFM.Six.D w) (-CFM.Six.U w) (CFM.Six.V w) c₂ s₂ c₃ s₃ c₄ s₄ c₅ s₅ c₆ s₆
+def CFM.Six.R : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun c₂ s₂ c₃ s₃ c₄ s₄ c₅ s₅ c₆ s₆ z =>
+  CFM.Six.derivativeNumerator (CFM.Six.D z) (CFM.Six.U z) (CFM.Six.V z) c₂ s₂ c₃ s₃ c₄ s₄ c₅ s₅ c₆ s₆
+def CFM.Six.Rr : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun c₂ s₂ c₃ s₃ c₄ s₄ c₅ s₅ c₆ s₆ w =>
+  CFM.Six.derivativeNumerator (CFM.Six.D w) (-CFM.Six.U w) (CFM.Six.V w) c₂ s₂ c₃ s₃ c₄ s₄ c₅ s₅ c₆ s₆
+private def CFM.Six.modeTerm : ℝ → ℝ → ℝ → ℝ → ℝ → ℕ → ℝ :=
+fun den u v c s n =>
+  have coords := CFM.Six.harmonic u v n;
+  (c * coords.2 + s * coords.1) * den ^ (6 - n)
+def CFM.Six.waveNumerator : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun den u v c₂ s₂ c₃ s₃ c₄ s₄ c₅ s₅ c₆ s₆ =>
+  CFM.Six.modeTerm den u v 1 0 1 + CFM.Six.modeTerm den u v c₂ s₂ 2 + CFM.Six.modeTerm den u v c₃ s₃ 3 +
+        CFM.Six.modeTerm den u v c₄ s₄ 4 +
+      CFM.Six.modeTerm den u v c₅ s₅ 5 +
+    CFM.Six.modeTerm den u v c₆ s₆ 6
+private def CFM.Six.derivativeMode : ℝ → ℝ → ℝ → ℝ → ℝ → ℕ → ℝ :=
+fun den u v c s n =>
+  have coords := CFM.Six.harmonic u v n;
+  ↑n * (c * coords.1 - s * coords.2) * den ^ (6 - n)
+def CFM.Six.derivativeNumerator : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun den u v c₂ s₂ c₃ s₃ c₄ s₄ c₅ s₅ c₆ s₆ =>
+  CFM.Six.derivativeMode den u v 1 0 1 + CFM.Six.derivativeMode den u v c₂ s₂ 2 +
+          CFM.Six.derivativeMode den u v c₃ s₃ 3 +
+        CFM.Six.derivativeMode den u v c₄ s₄ 4 +
+      CFM.Six.derivativeMode den u v c₅ s₅ 5 +
+    CFM.Six.derivativeMode den u v c₆ s₆ 6
+@[reducible] def CFM.Six.Contact.Vec : Type :=
+Fin 17 → ℝ
+private def CFM.Six.Contact.lower : CFM.Six.Contact.Vec :=
+![0.93714, -0.34893, 0.67444, 0.73830, 0.58677, 0.80972, -0.50671, -0.86215, 0.88014, 0.47467, 0.15677, 0.21200,
+  -0.37402, -0.77708, -0.60610, -0.26211, 2.54935]
+private def CFM.Six.Contact.upper : CFM.Six.Contact.Vec :=
+![0.93717, -0.34890, 0.67448, 0.73833, 0.58681, 0.80975, -0.50667, -0.86211, 0.88018, 0.47470, 0.15682, 0.21205,
+  -0.37396, -0.77702, -0.60604, -0.26205, 2.54940]
+def CFM.Six.Contact.InBox : CFM.Six.Contact.Vec → Prop :=
+fun q => ∀ (i : Fin 17), CFM.Six.Contact.lower i < q i ∧ q i < CFM.Six.Contact.upper i
+private def CFM.Six.Contact.center : CFM.Six.Contact.Vec :=
+![58572087063 / 62500000000, -21807352363 / 62500000000, 26978314721 / 40000000000, 738313337451 / 1000000000000,
+  586793437049 / 1000000000000, 404868331139 / 500000000000, -506686615161 / 1000000000000,
+  -431065155753 / 500000000000, 55009728309 / 62500000000, 59335648353 / 125000000000, 31358565587 / 200000000000,
+  212023481407 / 1000000000000, -186994189499 / 500000000000, -777050822597 / 1000000000000,
+  -151518103619 / 250000000000, -16380269741 / 62500000000, 2549371879489 / 1000000000000]
+private def CFM.Six.Contact.scale : CFM.Six.Contact.Vec :=
+![1 / 50000, 1 / 50000, 3 / 100000, 1 / 50000, 3 / 100000, 1 / 50000, 3 / 100000, 3 / 100000, 3 / 100000, 1 / 50000,
+  3 / 100000, 3 / 100000, 1 / 25000, 1 / 25000, 1 / 25000, 1 / 25000, 3 / 100000]
+def CFM.Six.Contact.TightBox : CFM.Six.Contact.Vec → Prop :=
+fun q => ∀ (i : Fin 17), |q i - CFM.Six.Contact.center i| ≤ CFM.Six.Contact.scale i / 1000000
+def CFM.Six.Contact.contactValue : CFM.Six.Contact.Vec → ℝ → ℝ :=
+fun q z => CFM.Six.Q (q 0) (q 1) (q 2) (q 3) (q 4) (q 5) (q 6) (q 7) (q 8) (q 9) z
+def CFM.Six.Contact.contactValueReciprocal : CFM.Six.Contact.Vec → ℝ → ℝ :=
+fun q z => CFM.Six.Qr (q 0) (q 1) (q 2) (q 3) (q 4) (q 5) (q 6) (q 7) (q 8) (q 9) z
+def CFM.Six.Contact.contactSlope : CFM.Six.Contact.Vec → ℝ → ℝ :=
+fun q z => CFM.Six.R (q 0) (q 1) (q 2) (q 3) (q 4) (q 5) (q 6) (q 7) (q 8) (q 9) z
+def CFM.Six.Contact.contactSlopeReciprocal : CFM.Six.Contact.Vec → ℝ → ℝ :=
+fun q z => CFM.Six.Rr (q 0) (q 1) (q 2) (q 3) (q 4) (q 5) (q 6) (q 7) (q 8) (q 9) z
+def CFM.Six.Contact.equations : CFM.Six.Contact.Vec → CFM.Six.Contact.Vec :=
+fun q =>
+  ![q 0 ^ 2 + q 1 ^ 2 - 1, q 2 ^ 2 + q 3 ^ 2 - 1, q 4 ^ 2 + q 5 ^ 2 - 1, q 6 ^ 2 + q 7 ^ 2 - 1, q 8 ^ 2 + q 9 ^ 2 - 1,
+    CFM.Six.Contact.contactValue q (q 10) - q 16 * CFM.Six.D (q 10) ^ 6, CFM.Six.Contact.contactSlope q (q 10),
+    CFM.Six.Contact.contactValueReciprocal q (q 11) + q 16 * CFM.Six.D (q 11) ^ 6,
+    CFM.Six.Contact.contactSlopeReciprocal q (q 11),
+    CFM.Six.Contact.contactValueReciprocal q (q 12) + q 16 * CFM.Six.D (q 12) ^ 6,
+    CFM.Six.Contact.contactSlopeReciprocal q (q 12),
+    CFM.Six.Contact.contactValueReciprocal q (q 13) - q 16 * CFM.Six.D (q 13) ^ 6,
+    CFM.Six.Contact.contactSlopeReciprocal q (q 13),
+    CFM.Six.Contact.contactValue q (q 14) + q 16 * CFM.Six.D (q 14) ^ 6, CFM.Six.Contact.contactSlope q (q 14),
+    CFM.Six.Contact.contactValue q (q 15) + q 16 * CFM.Six.D (q 15) ^ 6, CFM.Six.Contact.contactSlope q (q 15)]
+def CFM.Six.Orbit : CFM.Six.Contact.Vec → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun q c₂ s₂ c₃ s₃ c₄ s₄ c₅ s₅ c₆ s₆ =>
+  ∃ ε η,
+    (ε = -1 ∨ ε = 1) ∧
+      (η = -1 ∨ η = 1) ∧
+        c₂ = ε * q 0 ∧
+          s₂ = ε * η * q 1 ∧
+            c₃ = q 2 ∧
+              s₃ = η * q 3 ∧ c₄ = ε * q 4 ∧ s₄ = ε * η * q 5 ∧ c₅ = q 6 ∧ s₅ = η * q 7 ∧ c₆ = ε * q 8 ∧ s₆ = ε * η * q 9
+CFM.Six.meanSquare_eq (a b c d e f : ℝ) : ∫ (t : ℝ) in 0..1, CFM.Six.unitWave a b c d e f t ^ 2 = 1 / 4
+'CFM.Six.meanSquare_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,20 @@
+-- CFM.Six.caseA (Research/Claim/Main.lean)
+CFM.Six.caseA : ∃ q,
+  CFM.Six.Contact.InBox q ∧
+    CFM.Six.Contact.TightBox q ∧
+      CFM.Six.Contact.equations q = 0 ∧
+        (∀ (r : CFM.Six.Contact.Vec), CFM.Six.Contact.InBox r ∧ CFM.Six.Contact.equations r = 0 → r = q) ∧
+          CFM.Six.Feasible (q 0) (q 1) (q 2) (q 3) (q 4) (q 5) (q 6) (q 7) (q 8) (q 9) (q 16) ∧
+            CFM.Six.optimalPeak = q 16 / √12 ∧
+              CFM.Six.optimalCrestFactor = 2 * (q 16 / √12) ∧
+                (∃ a b c d e f, CFM.Six.peak a b c d e f = q 16 / √12) ∧
+                  ∀ (a b c d e f : ℝ),
+                    (∃ t ∈ Set.Icc 0 1, |CFM.Six.unitWave a b c d e f t| = CFM.Six.peak a b c d e f) ∧
+                      q 16 / √12 ≤ CFM.Six.peak a b c d e f ∧
+                        (CFM.Six.peak a b c d e f = q 16 / √12 ↔
+                            CFM.Six.Orbit q (Real.cos (b - 2 * a)) (Real.sin (b - 2 * a)) (Real.cos (c - 3 * a))
+                              (Real.sin (c - 3 * a)) (Real.cos (d - 4 * a)) (Real.sin (d - 4 * a))
+                              (Real.cos (e - 5 * a)) (Real.sin (e - 5 * a)) (Real.cos (f - 6 * a))
+                              (Real.sin (f - 6 * a))) ∧
+                          CFM.Six.rms a b c d e f = 1 / 2 ∧
+                            CFM.Six.crestFactor a b c d e f = 2 * CFM.Six.peak a b c d e f
