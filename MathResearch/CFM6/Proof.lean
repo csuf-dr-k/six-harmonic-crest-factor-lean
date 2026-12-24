@@ -267,7 +267,7 @@ noncomputable def Qr (c₂ s₂ c₃ s₃ c₄ s₄ c₅ s₅ c₆ s₆ w : ℝ)
 
 theorem D_pos (z : ℝ) : 0 < D z := by unfold D; positivity
 
--- The circle and period arguments adapt CFM.Four and CFM.Two (Apache-2.0),
+-- The circle and period arguments adapt CFM.Four and CFM.Two [https://github.com/csuf-dr-k/two-harmonic-crest-factor-lean/blob/c08c67e5033821650e32a1687db20511fa218a65/Research/Claim/Main.lean] (Apache-2.0),
 -- by Keaton Coletti and Pawel Kalczynski.
 theorem circle_phases (c s : ℝ) (h : c ^ 2 + s ^ 2 = 1) :
     ∃ a : ℝ, Real.cos a = c ∧ Real.sin a = s := by
@@ -5357,7 +5357,7 @@ noncomputable def crestFactor (a b c d e f : ℝ) : ℝ := peak a b c d e f / rm
 private noncomputable def cosMode (n : ℤ) (c t : ℝ) : ℝ :=
   Real.cos ((n : ℝ) * (2 * Real.pi) * t + c)
 
--- The affine integral argument adapts CFM.Two (Apache-2.0).
+-- The affine integral argument adapts CFM.Two [https://github.com/csuf-dr-k/two-harmonic-crest-factor-lean/blob/c08c67e5033821650e32a1687db20511fa218a65/Research/Claim/Main.lean] (Apache-2.0).
 private theorem integral_cos_mode (n : ℤ) (hn : n ≠ 0) (c : ℝ) :
     (∫ t in (0 : ℝ)..1, cosMode n c t) = 0 := by
   unfold cosMode

@@ -57,7 +57,7 @@ $$
 (\varepsilon c_{6\star},\varepsilon\eta s_{6\star}).
 $$
 
-Proof first verified in Lean at `2026-12-24T08:21:40+00:00` (UTC).
+Proof first verified in Lean at `2026-12-24T08:21:40+00:00` (UTC). The original proof snapshot is tagged `proof-v1` at commit `a382e7170585f480e7d329bc18110cb73b0b74bb`.
 
 ## Lean result
 
@@ -94,16 +94,20 @@ Clone this repository, check out the commit you want to verify, and run `bash ve
 The verifier fetches the pinned dependencies and the official Mathlib cache,
 recreates any generated certificates, builds the required libraries, and compares
 the elaborated statements and transitive axioms with the recorded results.
+Lake builds the `MathResearch` library as part of verification.
+The main declaration is in `Research/Claim/Main.lean`.
 The dependency report, axiom audit, and `verification-receipt.json` are written under `verification-run/`.
 
 Allow at least 15 GiB for Lean, Mathlib and a fresh package checkout. The first run
 requires an internet connection for the pinned downloads.
 
-The pinned verification builds MathResearch and checks CFM.Six.caseA and its transitive axioms. See Research/Claim/REPLICATION.md for optional bounded compilation and certificate regeneration.
+See the [optional bounded build and certificate regeneration instructions](Research/Claim/REPLICATION.md).
 
 ## Citation and license
 
 Use `CITATION.cff` for attribution. See `LICENSE` for reuse terms.
+
+The source credits lemmas adapted from the [two-harmonic Lean proof](https://github.com/csuf-dr-k/two-harmonic-crest-factor-lean/blob/c08c67e5033821650e32a1687db20511fa218a65/Research/Claim/Main.lean) by Keaton Coletti and Pawel Kalczynski (Apache-2.0).
 
 ## References
 
